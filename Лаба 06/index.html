@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Распознавание изображений</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.22.0"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/@tensorflow-models/mobilenet@2.1.1"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <main>
+    <h1>Распознавание изображений</h1>
+    <label for="file">Выберите изображение</label>
+    <input id="file" type="file" accept="image/*">
+    <p id="status" role="status">Ожидается изображение.</p>
+    <img id="preview" alt="Выбранное изображение" hidden>
+    <ol id="results" aria-label="Предсказанные классы"></ol>
+  </main>
+</body>
+</html>

@@ -1,0 +1,7 @@
+body { margin: 0; background: #eff5f8; color: #182b36; font-family: system-ui, sans-serif; }
+main { margin: 2rem auto; width: min(40rem, calc(100% - 3rem)); box-sizing: border-box;
+  background: white; border-radius: 1rem; padding: 1.5rem; }
+h1 { margin-top: 0; }
+label { display: block; margin-bottom: .5rem; font-weight: 600; }
+img { max-width: 100%; max-height: 24rem; object-fit: contain; border-radius: .5rem; }
+li { margin: .35rem 0; }
