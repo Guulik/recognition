@@ -3,6 +3,7 @@ from pathlib import Path
 import numpy as np
 import tensorflow as tf
 from tensorflow.keras.applications import mobilenet_v2
+from tensorflow.python.framework.convert_to_constants import convert_variables_to_constants_v2
 
 ROOT = Path(__file__).resolve().parent
 ASSETS = ROOT / "app/src/main/assets"
@@ -15,8 +16,8 @@ def export(alpha, path):
     def predict(image):
         return model(image, training=False)
 
-    converter = tf.lite.TFLiteConverter.from_concrete_functions([predict.get_concrete_function()],
-                                                               model)
+    frozen = convert_variables_to_constants_v2(predict.get_concrete_function())
+    converter = tf.lite.TFLiteConverter.from_concrete_functions([frozen])
     path.write_bytes(converter.convert())
 
 
